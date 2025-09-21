@@ -1,0 +1,117 @@
+const API_BASE = "http://localhost:8060/api/posts";
+
+/**
+ * Get authorization headers if token exists
+ */
+function getAuthHeaders() {
+  const token = localStorage.getItem("token");
+  return token ? { "Authorization": `Bearer ${token}` } : {};
+}
+
+/**
+ * Create a new post
+ * @param {{pname: string, pdescription: string, pStachk: string, pimage: string, Pcategory: string}} postData
+ * @param {number} authorId
+ */
+export async function createPost(postData, authorId) {
+  console.log('Creating post with data:', postData);
+  console.log('Author ID:', authorId);
+  try {
+    const res = await fetch(`${API_BASE}?authorId=${authorId}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeaders()
+      },
+      body: JSON.stringify(postData),
+    });
+    
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('Server response:', {
+        status: res.status,
+        statusText: res.statusText,
+        body: errorText
+      });
+      throw new Error(`Failed to create post: ${res.status} ${res.statusText} - ${errorText}`);
+    }
+    
+    const data = await res.json();
+    console.log('Successfully created post:', data);
+    return data;
+  } catch (error) {
+    console.error('Error in createPost:', error);
+    throw error;
+  }
+}
+
+/**
+ * Fetch all posts
+ */
+export async function fetchPosts() {
+  try {
+    const res = await fetch(API_BASE + "/feed");
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('Server response:', {
+        status: res.status,
+        statusText: res.statusText,
+        body: errorText
+      });
+      throw new Error(`Failed to fetch posts: ${res.status} ${res.statusText} - ${errorText}`);
+    }
+    return res.json();
+  } catch (error) {
+    console.error('Error in fetchPosts:', error);
+    throw error;
+  }
+}
+
+/**
+ * Fetch filtered posts for a specific user (excludes swiped posts)
+ */
+export async function fetchFilteredPosts(userId) {
+  try {
+    const res = await fetch(`${API_BASE}/feed?userId=${userId}`, {
+      headers: getAuthHeaders()
+    });
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('Server response:', {
+        status: res.status,
+        statusText: res.statusText,
+        body: errorText
+      });
+      throw new Error(`Failed to fetch filtered posts: ${res.status} ${res.statusText} - ${errorText}`);
+    }
+    return res.json();
+  } catch (error) {
+    console.error('Error in fetchFilteredPosts:', error);
+    throw error;
+  }
+}
+
+/**
+ * Fetch posts by user
+ * @param {number} userId
+ */
+export async function fetchUserPosts(userId) {
+  try {
+    const res = await fetch(`${API_BASE}/user/${userId}`, {
+      headers: getAuthHeaders()
+    });
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error('Server response:', {
+        status: res.status,
+        statusText: res.statusText,
+        body: errorText
+      });
+      throw new Error(`Failed to fetch user posts: ${res.status} ${res.statusText} - ${errorText}`);
+    }
+    return res.json();
+  } catch (error) {
+    console.error('Error in fetchUserPosts:', error);
+    throw error;
+  }
+}

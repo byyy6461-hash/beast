@@ -1,0 +1,6 @@
+- [ ] Add user ID to login response in AuthenticationService.java
+- [ ] Update AuthContext.js to fetch user details from /me endpoint on mount if token exists
+- [ ] Correct field names in PostProject.js (pStachk to pStack, Pcategory to pCategory)
+- [ ] Add username field to Post.java model and set it in PostController.java
+- [ ] Update ChatMessage.java to include sender and receiver usernames
+- [ ] Test post creation and verify posts appear in profile page

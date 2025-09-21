@@ -1,0 +1,23 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hide vertical scrollbar */
+body {
+  overflow-y: hidden;
+  height: 100vh;
+}
+
+/* Disable all transitions and animations globally for feed components */
+.bg-gray-900, .border, .rounded-2xl, .shadow-lg, .p-6, .w-full, .flex, .flex-col, .items-center, .justify-center,
+button, .px-6, .py-2, .text-red-500, .text-green-500, .rounded-lg, .text-xl, .font-bold {
+  transition: none !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Disable all hover effects and transitions */
+* {
+  transition: none !important;
+}
